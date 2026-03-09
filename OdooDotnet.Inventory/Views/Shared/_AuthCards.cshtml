@@ -1,0 +1,23 @@
+<section id="loginCard" class="card login-card shadow-sm">
+  <div class="login-art-wrap"><img class="login-art" src="/assets/login-warehouse.svg" alt="Warehouse login illustration" /></div>
+  <h2><i class="bi bi-person-circle me-2"></i><span data-i18n="auth.login">Đăng nhập</span></h2>
+  <form id="loginForm" class="form-col">
+    <label data-i18n="auth.username">Tài khoản</label>
+    <input id="loginUsername" class="form-control" required />
+    <label data-i18n="auth.password">Mật khẩu</label>
+    <input id="loginPassword" class="form-control" type="password" required />
+    <button class="btn btn-primary" type="submit"><i class="bi bi-key-fill me-1"></i><span data-i18n="auth.login">Đăng nhập</span></button>
+  </form>
+</section>
+
+<section id="resetCard" class="card login-card hidden shadow-sm">
+  <h2><i class="bi bi-shield-lock-fill me-2"></i><span data-i18n="auth.resetByLink">Đổi mật khẩu bằng liên kết</span></h2>
+  <form id="resetForm" class="form-col">
+    <label data-i18n="field.password">Mật khẩu</label>
+    <input id="resetPassword" class="form-control" type="password" required minlength="6" />
+    <label data-i18n="auth.confirmPassword">Xác nhận mật khẩu</label>
+    <input id="resetPasswordConfirm" class="form-control" type="password" required minlength="6" />
+    <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-1"></i><span data-i18n="actions.save">Lưu</span></button>
+  </form>
+  <div id="resetMessage" class="message alert d-none" role="alert"></div>
+</section>

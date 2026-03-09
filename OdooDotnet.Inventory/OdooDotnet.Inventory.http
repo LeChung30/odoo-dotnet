@@ -1,0 +1,35 @@
+@OdooDotnet.Inventory_HostAddress = http://localhost:5055
+
+GET {{OdooDotnet.Inventory_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+GET {{OdooDotnet.Inventory_HostAddress}}/api/warehouses
+Accept: application/json
+
+###
+
+POST {{OdooDotnet.Inventory_HostAddress}}/api/inventory/transactions
+Content-Type: application/json
+
+{
+	"productId": 1,
+	"warehouseId": 1,
+	"transactionType": 1,
+	"quantity": 25,
+	"unitPrice": 18000,
+	"referenceNo": "PO-0001",
+	"note": "Nhap hang",
+	"transactionDateUtc": "2026-03-09T00:00:00Z"
+}
+
+###
+
+GET {{OdooDotnet.Inventory_HostAddress}}/api/inventory/stocks
+Accept: application/json
+
+###
+
+GET {{OdooDotnet.Inventory_HostAddress}}/api/inventory/ledger
+Accept: application/json

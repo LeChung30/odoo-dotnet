@@ -1,0 +1,22 @@
+<section class="workspace-bar hidden" id="workspaceBar">
+  <div class="workspace-row">
+    <nav class="tabs nav nav-pills hidden" id="tabs"></nav>
+    <div class="workspace-actions">
+      <button id="quickCreateBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Thêm</span></button>
+      <button id="quickRefreshBtn" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i><span data-i18n="actions.refresh">Tải lại</span></button>
+    </div>
+  </div>
+  <div class="workspace-row stack-mobile">
+    <div class="global-search">
+      <i class="bi bi-search"></i>
+      <input id="globalSearchInput" class="form-control" data-i18n-placeholder="search.placeholder" placeholder="Search products, warehouses, users, references" />
+    </div>
+    <div class="quick-filters" id="quickFilters">
+      <button type="button" class="btn btn-sm btn-outline-secondary active" data-quick-filter="all" data-i18n="filter.all">All</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="imports" data-i18n="filter.imports">Import</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="exports" data-i18n="filter.exports">Export</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="review" data-i18n="filter.review">Review</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="today" data-i18n="filter.today">Today</button>
+    </div>
+  </div>
+</section>

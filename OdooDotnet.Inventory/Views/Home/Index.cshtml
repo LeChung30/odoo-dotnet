@@ -1,0 +1,33 @@
+@model ShellConfigViewModel
+
+<canvas id="fxCanvas" class="fx-canvas"></canvas>
+<div class="ambient"></div>
+<div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+<partial name="_Topbar" />
+<partial name="_WorkspaceBar" />
+
+<main class="container py-3">
+  <partial name="_AuthCards" />
+
+  <section id="appShell" class="hidden">
+    <div id="message" class="message alert d-none" role="alert"></div>
+
+    <partial name="_DashboardKpis" />
+
+    @await Component.InvokeAsync("ProductsModule")
+    @await Component.InvokeAsync("WarehousesModule")
+    @await Component.InvokeAsync("TransactionsModule")
+    @await Component.InvokeAsync("StocksModule")
+    @await Component.InvokeAsync("LedgerModule")
+    @await Component.InvokeAsync("UsersModule")
+    @await Component.InvokeAsync("SystemModule")
+  </section>
+</main>
+
+@section Scripts {
+  <script>
+    window.APP_CONFIG = { apiBase: "@Model.ApiBase" };
+  </script>
+  <script src="/js/app.js"></script>
+}
