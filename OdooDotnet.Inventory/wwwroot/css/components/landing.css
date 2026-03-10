@@ -1,0 +1,216 @@
+/* ── Guest landing page ── */
+
+.guest-landing {
+  max-width: 920px;
+  margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(240px, 42%) 1fr;
+  gap: 3rem;
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  background: #fff;
+}
+
+/* ── Hero visual (replaces missing SVG) ── */
+.guest-hero-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #c7d2fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.guest-hero-placeholder > .bi {
+  font-size: 3.5rem;
+  color: var(--accent);
+  opacity: 0.35;
+  z-index: 1;
+}
+
+.hero-shapes {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-shapes .shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+}
+
+.hero-shapes .s1 {
+  width: 120px;
+  height: 120px;
+  background: var(--accent);
+  top: -20px;
+  right: -20px;
+}
+
+.hero-shapes .s2 {
+  width: 80px;
+  height: 80px;
+  background: #10b981;
+  bottom: 15%;
+  left: 10%;
+}
+
+.hero-shapes .s3 {
+  width: 60px;
+  height: 60px;
+  background: #f59e0b;
+  bottom: -10px;
+  right: 25%;
+}
+
+.guest-visual.modern-panel {
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: stretch;
+}
+
+.guest-visual img {
+  width: 100%;
+  border-radius: var(--radius);
+  display: block;
+  object-fit: cover;
+}
+
+/* ── Content side ── */
+.guest-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.guest-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  letter-spacing: 0.01em;
+}
+
+.guest-badge .bi {
+  font-size: 0.7rem;
+}
+
+.guest-content h2 {
+  margin: 1rem 0 0.6rem;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.guest-content h2 .text-accent {
+  color: var(--accent);
+}
+
+.guest-content p {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.guest-points {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.guest-points div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.guest-points i {
+  color: var(--done);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.guest-points .bi-kanban-fill {
+  color: var(--accent);
+}
+
+.guest-points .bi-shield-lock-fill {
+  color: #f59e0b;
+}
+
+.guest-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Landing login button (prominent CTA) ── */
+.guest-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+.guest-login-btn:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.guest-login-btn:active {
+  transform: translateY(0);
+}
+
+.guest-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.guest-secondary-btn:hover {
+  color: var(--text);
+  border-color: #d1d5db;
+  background: var(--bg);
+}
+
+/* ── Deprecated route-pill (keep for compat) ── */
+.route-pill {
+  display: none;
+}

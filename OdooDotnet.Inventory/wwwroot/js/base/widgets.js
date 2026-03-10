@@ -30,7 +30,12 @@ window.BaseWidgets = (() => {
       </div>`;
 
     container.appendChild(toast);
-    const bsToast = new bootstrap.Toast(toast, { delay: 2200 });
+    const ToastCtor = window.bootstrap?.Toast;
+    if (!ToastCtor) {
+      return;
+    }
+
+    const bsToast = new ToastCtor(toast, { delay: 2200 });
     bsToast.show();
     toast.addEventListener("hidden.bs.toast", () => toast.remove());
   }
@@ -63,9 +68,83 @@ window.BaseWidgets = (() => {
     }
   }
 
+  function ensureErrorModal() {
+    let modal = document.getElementById("errorDialog");
+    if (modal) return modal;
+
+    modal = document.createElement("div");
+    modal.id = "errorDialog";
+    modal.className = "modal fade";
+    modal.tabIndex = -1;
+    modal.setAttribute("aria-hidden", "true");
+    modal.innerHTML = `
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="errorDialogTitle" class="modal-title">Error</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p id="errorDialogMessage" class="mb-2"></p>
+            <textarea id="errorDialogLog" class="form-control d-none" rows="6" readonly></textarea>
+          </div>
+          <div class="modal-footer">
+            <button id="errorDialogCopyBtn" type="button" class="btn btn-outline-secondary d-none">Copy log</button>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>`;
+
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function showErrorDialog(options = {}) {
+    const {
+      title = "Error",
+      message = "Operation failed",
+      logText = "",
+      allowCopy = false
+    } = options;
+
+    const modalEl = ensureErrorModal();
+    const titleEl = document.getElementById("errorDialogTitle");
+    const messageEl = document.getElementById("errorDialogMessage");
+    const logEl = document.getElementById("errorDialogLog");
+    const copyBtn = document.getElementById("errorDialogCopyBtn");
+
+    if (!titleEl || !messageEl || !logEl || !copyBtn) return;
+
+    titleEl.textContent = title;
+    messageEl.textContent = message;
+
+    const hasLog = allowCopy && !!String(logText || "").trim();
+    logEl.value = hasLog ? String(logText) : "";
+    logEl.classList.toggle("d-none", !hasLog);
+    copyBtn.classList.toggle("d-none", !hasLog);
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(logEl.value);
+        showToast("Copied error log", "success");
+      } catch (copyErr) {
+        showToast(normalizeErrorLog(copyErr), "danger");
+      }
+    };
+
+    const ModalCtor = window.bootstrap?.Modal;
+    if (!ModalCtor) {
+      return;
+    }
+
+    const instance = ModalCtor.getOrCreateInstance(modalEl);
+    instance.show();
+  }
+
   return {
     normalizeErrorLog,
     showToast,
-    showInlineAlert
+    showInlineAlert,
+    showErrorDialog
   };
 })();

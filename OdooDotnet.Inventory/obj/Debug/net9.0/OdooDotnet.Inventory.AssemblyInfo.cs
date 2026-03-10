@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OdooDotnet.Inventory")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb7a6a3b7ed7ddc0680b2863c4429317c8781b11")]
 [assembly: System.Reflection.AssemblyProductAttribute("OdooDotnet.Inventory")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OdooDotnet.Inventory")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

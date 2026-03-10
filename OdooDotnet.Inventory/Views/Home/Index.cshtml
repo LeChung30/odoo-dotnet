@@ -1,33 +1,90 @@
 @model ShellConfigViewModel
 
-<canvas id="fxCanvas" class="fx-canvas"></canvas>
-<div class="ambient"></div>
 <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
 
 <partial name="_Topbar" />
-<partial name="_WorkspaceBar" />
 
 <main class="container py-3">
   <partial name="_AuthCards" />
+  <partial name="_EditorModal" />
+  <partial name="_GuestLanding" model="Model" />
 
-  <section id="appShell" class="hidden">
-    <div id="message" class="message alert d-none" role="alert"></div>
+  <section id="workspaceShell" class="workspace-shell hidden">
+    <aside class="workspace-sidebar">
+      <partial name="_WorkspaceBar" />
+    </aside>
+    <section class="workspace-main">
+      <header class="workspace-topbar">
+        <div class="workspace-topbar-left">
+          <span class="workspace-page-title" id="pageTitle">Dashboard</span>
+        </div>
+        <div class="workspace-topbar-right">
+          <div class="lang-switcher dropdown">
+            <button class="btn lang-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-globe2"></i>
+              <span class="lang-current">Tiếng Việt</span>
+              <i class="bi bi-chevron-down lang-chevron"></i>
+            </button>
+            <ul class="dropdown-menu lang-dropdown-menu">
+              <li><a class="dropdown-item lang-option" href="#" data-lang="vi"><i class="bi bi-check2 lang-check"></i> Tiếng Việt</a></li>
+              <li><a class="dropdown-item lang-option" href="#" data-lang="en"><i class="bi bi-check2 lang-check"></i> English</a></li>
+            </ul>
+          </div>
+          <div class="user-badge-group">
+            <i class="bi bi-person-circle"></i>
+            <span id="accountInfo">Guest</span>
+          </div>
+          <button id="logoutBtnInner" class="btn topbar-logout-btn">
+            <i class="bi bi-box-arrow-right"></i><span data-i18n="auth.logout">Đăng xuất</span>
+          </button>
+        </div>
+      </header>
+      <section id="appShell" class="hidden" style="padding: 1.5rem;">
+        <div id="message" class="message alert d-none" role="alert"></div>
 
-    <partial name="_DashboardKpis" />
+        <partial name="_ContentToolbar" />
+        <partial name="_DashboardKpis" />
 
-    @await Component.InvokeAsync("ProductsModule")
-    @await Component.InvokeAsync("WarehousesModule")
-    @await Component.InvokeAsync("TransactionsModule")
-    @await Component.InvokeAsync("StocksModule")
-    @await Component.InvokeAsync("LedgerModule")
-    @await Component.InvokeAsync("UsersModule")
-    @await Component.InvokeAsync("SystemModule")
+        @await Component.InvokeAsync("ProductsModule")
+        @await Component.InvokeAsync("WarehousesModule")
+        @await Component.InvokeAsync("TransactionsModule")
+        @await Component.InvokeAsync("StocksModule")
+        @await Component.InvokeAsync("LedgerModule")
+        @await Component.InvokeAsync("UsersModule")
+        @await Component.InvokeAsync("SystemModule")
+      </section>
+    </section>
   </section>
 </main>
 
 @section Scripts {
   <script>
-    window.APP_CONFIG = { apiBase: "@Model.ApiBase" };
+    window.APP_CONFIG = {
+      apiBase: "@Model.ApiBase",
+      isDebug: @Model.IsDebug.ToString().ToLowerInvariant(),
+      currentRoute: "@Model.CurrentRoute"
+    };
   </script>
+
+  <!-- Core -->
+  <script src="/js/core/state.js"></script>
+  <script src="/js/core/utils.js"></script>
+  <script src="/js/core/api.js"></script>
+  <script src="/js/core/ui.js"></script>
+
+  <!-- Views -->
+  <script src="/js/views/layout.js"></script>
+  <script src="/js/views/dashboard.js"></script>
+  <script src="/js/views/products.js"></script>
+  <script src="/js/views/warehouses.js"></script>
+  <script src="/js/views/users.js"></script>
+  <script src="/js/views/transactions.js"></script>
+  <script src="/js/views/stocks.js"></script>
+  <script src="/js/views/data.js"></script>
+  <script src="/js/views/auth.js"></script>
+  <script src="/js/views/forms.js"></script>
+  <script src="/js/views/actions.js"></script>
+
+  <!-- Entry point -->
   <script src="/js/app.js"></script>
 }

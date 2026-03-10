@@ -1,319 +1,300 @@
-# OdooDotnet Inventory API
+# OdooDotnet Inventory
 
 Hệ thống **quản lý nhập xuất kho** được xây dựng bằng **ASP.NET Core 9 + Entity Framework Core + SQL Server**.
 
-Ứng dụng cung cấp REST API để quản lý sản phẩm, kho, giao dịch nhập/xuất và theo dõi tồn kho theo thời gian thực.
+Ứng dụng cung cấp REST API và giao diện SPA để quản lý sản phẩm, kho, giao dịch nhập/xuất và theo dõi tồn kho theo thời gian thực.
 
 ---
 
-# Tính năng chính
+## Tính năng chính
 
-* Quản lý **sản phẩm** (`Product`)
-* Quản lý **kho** (`Warehouse`)
-* Ghi nhận **giao dịch nhập / xuất kho** (`StockTransaction`)
+* Quản lý **sản phẩm** (`Product`) — SKU, tên, đơn vị
+* Quản lý **kho** (`Warehouse`) — mã, tên, thành phố / quận-xã / địa chỉ cụ thể
+* Ghi nhận **giao dịch nhập / xuất kho** (`StockTransaction`) với ngày giao dịch (date picker)
 * **Chặn xuất âm kho** (không đủ tồn sẽ báo lỗi)
 * Xem **tồn kho hiện tại** theo sản phẩm / kho
-* Xem **lịch sử giao dịch (ledger)**
+* Xem **lịch sử giao dịch (ledger)** với bộ lọc
 * **Xác thực JWT** và phân quyền (`Admin`, `User`)
-* CRUD đầy đủ cho:
-
-  * Sản phẩm
-  * Kho
-  * Giao dịch
+* CRUD đầy đủ cho sản phẩm, kho, giao dịch, tài khoản
 * Quản lý **tài khoản người dùng** (chỉ `Admin`)
 * Admin có thể chọn **Preferred SQL Engine** trong trang hệ thống
 * Admin tạo **link reset mật khẩu có hiệu lực 5 phút**
-* **Bảng quản lý hóa đơn nhập/xuất dạng Kanban**
-
-  * Backlog
-  * In Progress
-  * Review
-  * Done
-    Có thể **kéo thả giống Jira**
+* **Bảng quản lý hóa đơn nhập/xuất dạng Kanban** (Backlog → In Progress → Review → Done) — kéo thả giống Jira
+* **Dashboard KPI**: tổng sản phẩm, kho, tồn kho, nhập/xuất hôm nay
+* **Đa ngôn ngữ** Tiếng Việt / English
+* **Form editor dạng modal** với layout dọc, label rõ ràng, validate input
+* **Responsive** — hoạt động trên desktop và mobile
 
 ---
 
-# Công nghệ sử dụng
+## Công nghệ sử dụng
 
-## Backend
-
-* .NET 9 Web API
-* Entity Framework Core 9
-* SQL Server
-
-## Frontend
-
-* Bootstrap 5
-* Vanilla JavaScript
-* REST API
-
-## Khác
-
-* JWT Authentication
-* OpenAPI Specification
+| Layer    | Công nghệ                                          |
+| -------- | --------------------------------------------------- |
+| Backend  | .NET 9 Web API, Entity Framework Core 9, SQL Server |
+| Frontend | Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Vanilla JS |
+| Font     | Google Fonts (Manrope, Nunito Sans)                  |
+| Auth     | JWT Bearer Token                                     |
+| Deploy   | Docker Compose (SQL Server + API)                    |
 
 ---
 
-# Kiến trúc (Base Clean Architecture)
-
-Dự án được tách thành các layer cơ bản để dễ mở rộng:
+## Kiến trúc (Clean Architecture)
 
 ```
-Application/
-Infrastructure/
-Presentation/
-Program.cs
+OdooDotnet.Inventory/
+├── Domain/
+│   ├── Entities/         # Product, Warehouse, StockTransaction, AppUser, ...
+│   └── Enums/            # TransactionType, TransactionStage, UserRole
+├── Application/
+│   ├── Dtos/             # Request/Response records
+│   └── Services/         # PasswordHasher, JwtTokenService, ...
+├── Infrastructure/
+│   └── Persistence/      # InventoryDbContext, DatabaseInitializer
+├── Presentation/
+│   ├── Controllers/      # API Controllers (Auth, Products, Warehouses, ...)
+│   ├── ViewComponents/   # Razor ViewComponents cho các module
+│   └── ViewModels/       # ShellConfigViewModel
+├── Views/                # Razor views + shared layouts
+├── wwwroot/              # SPA frontend (xem chi tiết bên dưới)
+└── Program.cs            # Composition Root
 ```
 
-## Application
-
-Chứa:
-
-* Business use-case
-* Interface service
-* Abstraction
-
-## Infrastructure
-
-Chứa:
-
-* EF Core
-* Repository
-* External services
-
-## Presentation
-
-Chứa:
-
-* API Controllers
-* Authentication
-* OpenAPI
-
-## Composition Root
-
-`Program.cs`
-
-```csharp
-AddApplication();
-AddInfrastructure();
-AddPresentation();
-```
-
-Hiện tại project vẫn nằm trong **1 project**, nhưng có thể tách tiếp thành:
+### Frontend (SPA)
 
 ```
-Domain
-Application
-Infrastructure
-WebApi
+wwwroot/
+├── index.html                    # Shell SPA — async template loader
+├── templates/                    # 12 HTML fragments
+│   ├── topbar.html, sidebar.html, toolbar.html
+│   ├── auth.html, editor-modal.html
+│   ├── products.html, warehouses.html, transactions.html
+│   ├── stocks.html, ledger.html, users.html, system.html
+├── css/
+│   ├── app.css                   # CSS import aggregator
+│   ├── base/                     # variables.css, layout.css
+│   ├── components/               # forms, kanban, cards, tables, sidebar, ...
+│   └── responsive.css
+├── js/
+│   ├── app.js                    # Entry point — initApp()
+│   ├── base/widgets.js           # Toast, dialog, inline alert
+│   ├── core/                     # state, api, ui, utils
+│   └── views/                    # forms, actions, products, warehouses, ...
+└── locales/
+    ├── vi.json
+    └── en.json
 ```
-
-khi cần mở rộng hệ thống.
 
 ---
 
-# Chạy dự án
+## Chạy dự án
+
+### Chạy local (yêu cầu .NET 9 SDK + LocalDB hoặc SQL Server)
 
 ```bash
-dotnet run --project OdooDotnet.Inventory.csproj --urls http://localhost:5055
+# Từ thư mục gốc workspace
+dotnet run --project .\OdooDotnet.Inventory\OdooDotnet.Inventory.csproj --urls http://localhost:5055
+
+# Hoặc vào thư mục project
+cd OdooDotnet.Inventory
+dotnet run --urls http://localhost:5055
 ```
 
-Sau khi chạy:
+### Chạy bằng Docker (khuyến nghị)
 
-| Service | URL                                   |
-| ------- | ------------------------------------- |
-| API     | http://localhost:5055/api/products    |
-| UI      | http://localhost:5055/                |
-| OpenAPI | http://localhost:5055/openapi/v1.json |
-
----
-
-# Chạy bằng Docker
-
-Yêu cầu:
-
-* Docker Desktop
-
-Chạy toàn bộ hệ thống:
+Yêu cầu: Docker Desktop
 
 ```bash
+# Từ thư mục gốc
+docker compose -f .\OdooDotnet.Inventory\docker-compose.yml up -d --build
+
+# Hoặc vào thư mục project
+cd OdooDotnet.Inventory
 docker compose up -d --build
 ```
 
-Nếu đã chạy trước đó và thay đổi mật khẩu SQL Server:
+Reset toàn bộ (xóa dữ liệu + rebuild):
 
 ```bash
-docker compose down -v
-docker compose up -d --build
-```
-
-Sau khi chạy:
-
-| Service    | Address               |
-| ---------- | --------------------- |
-| API        | http://localhost:5055 |
-| UI         | http://localhost:5055 |
-| SQL Server | localhost,1433        |
-
-User mặc định SQL Server:
-
-```
-user: sa
-password: (xem docker-compose.yml)
+docker compose -f .\OdooDotnet.Inventory\docker-compose.yml down -v
+docker compose -f .\OdooDotnet.Inventory\docker-compose.yml up -d --build
 ```
 
 Dừng hệ thống:
 
 ```bash
-docker compose down
+docker compose -f .\OdooDotnet.Inventory\docker-compose.yml down      # giữ data
+docker compose -f .\OdooDotnet.Inventory\docker-compose.yml down -v   # xóa data
 ```
 
-Xóa cả dữ liệu SQL Server:
+### Sau khi chạy
 
-```bash
-docker compose down -v
-```
-
-⚠️ **Lưu ý bảo mật:**
-Hãy thay đổi biến môi trường `MSSQL_SA_PASSWORD` trước khi dùng trong môi trường production.
+| Service    | URL / Address         |
+| ---------- | --------------------- |
+| UI + API   | http://localhost:5055 |
+| SQL Server | localhost,1433        |
 
 ---
 
-# Endpoint chính
+## Endpoint chính
 
-## Products
-
-```
-GET    /api/products
-POST   /api/products
-```
-
-## Warehouses
+### Auth
 
 ```
-GET    /api/warehouses
-POST   /api/warehouses
+POST   /api/auth/login
+POST   /api/auth/reset-password
 ```
-
-## Inventory
-
-```
-POST   /api/inventory/transactions
-GET    /api/inventory/stocks
-GET    /api/inventory/ledger
-```
-
----
-
-# UI và Đa ngôn ngữ
-
-UI được serve trực tiếp từ:
-
-```
-wwwroot/index.html
-```
-
-Giao diện sử dụng:
-
-* Bootstrap 5
-* Custom theme (`wwwroot/css/app.css`)
-
-Hỗ trợ **đa ngôn ngữ VI / EN**.
-
-File i18n:
-
-```
-wwwroot/locales/vi.json
-wwwroot/locales/en.json
-```
-
-Frontend gọi trực tiếp API trong cùng host.
-
----
-
-# Tài khoản mặc định
-
-### Admin
-
-```
-username: admin
-password: admin123
-```
-
-### User
-
-```
-username: staff
-password: staff123
-```
-
-Khuyến nghị **đổi mật khẩu sau lần đăng nhập đầu tiên**.
-
----
-
-# Reset mật khẩu bằng link
-
-Admin có thể reset mật khẩu cho user.
-
-Quy trình:
-
-1. Vào tab **Tài khoản**
-2. Bấm **Đặt lại mật khẩu**
-3. Hệ thống tạo link:
-
-```
-/?token=...
-```
-
-Link có hiệu lực **5 phút**.
-
-User mở link → nhập mật khẩu mới → xác nhận.
-
----
-
-# Dữ liệu mẫu (Seed Data)
-
-Khi ứng dụng chạy lần đầu, hệ thống sẽ tạo dữ liệu mẫu.
 
 ### Products
 
 ```
-SP001
-SP002
+GET    /api/products
+POST   /api/products
+PUT    /api/products/{id}
+DELETE /api/products/{id}
 ```
 
 ### Warehouses
 
 ```
-WH-HCM
-WH-HN
+GET    /api/warehouses
+POST   /api/warehouses
+PUT    /api/warehouses/{id}
+DELETE /api/warehouses/{id}
 ```
 
-### Transactions
+### Inventory (Transactions)
 
 ```
-Nhập kho ban đầu SP001 tại WH-HCM
+GET    /api/inventory/transactions
+POST   /api/inventory/transactions
+PUT    /api/inventory/transactions/{id}
+DELETE /api/inventory/transactions/{id}
+PUT    /api/inventory/transactions/{id}/stage
+GET    /api/inventory/stocks
+GET    /api/inventory/ledger
+```
+
+### Users (Admin only)
+
+```
+GET    /api/users
+POST   /api/users
+PUT    /api/users/{id}
+DELETE /api/users/{id}
+POST   /api/users/{id}/reset-link
+```
+
+### System
+
+```
+GET    /api/system/sql-preference
+PUT    /api/system/sql-preference
 ```
 
 ---
 
-# Cấu hình Database
+## Tài khoản mặc định
 
-Mặc định sử dụng:
+| Vai trò | Username | Password   |
+| ------- | -------- | ---------- |
+| Admin   | admin    | admin123   |
+| User    | staff    | staff123   |
 
-```
-(localdb)\MSSQLLocalDB
-```
-
-Nếu muốn dùng SQL Server khác, chỉnh trong:
-
-```
-appsettings.json
-```
+> Khuyến nghị đổi mật khẩu sau lần đăng nhập đầu tiên.
 
 ---
 
-# Mapping với nghiệp vụ Odoo
+## Dữ liệu mẫu (Seed Data)
+
+Khi ứng dụng chạy lần đầu, `DatabaseInitializer` tự tạo dữ liệu mẫu:
+
+| Entity       | Số lượng | Chi tiết                                           |
+| ------------ | -------- | -------------------------------------------------- |
+| Products     | 15       | SP001–SP015 (bu lông, băng keo, ốc vít, pallet, ...) |
+| Warehouses   | 6        | HCM (2), HN (2), ĐN (1), BD (1) — có địa chỉ đầy đủ |
+| Transactions | 31       | 16 nhập + 15 xuất, các stage Backlog→Done          |
+| Users        | 2        | admin + staff                                      |
+
+---
+
+## Data model
+
+### Warehouse (có location fields)
+
+| Field    | Type          | Mô tả             |
+| -------- | ------------- | ------------------ |
+| Id       | int           | PK auto-increment  |
+| Code     | nvarchar(30)  | Mã kho, unique     |
+| Name     | nvarchar(250) | Tên kho            |
+| City     | nvarchar(100) | Thành phố          |
+| District | nvarchar(100) | Quận / Xã          |
+| Address  | nvarchar(500) | Địa chỉ cụ thể    |
+
+### Form editor
+
+Tất cả form edit sử dụng **layout dọc (vertical)** với label rõ ràng:
+
+* **Product**: SKU, Tên, Đơn vị
+* **Warehouse**: Mã, Tên + Thành phố (dropdown), Quận/Xã (dropdown cascade), Địa chỉ
+* **Transaction**: Sản phẩm, Kho, Loại, Số lượng (number), Đơn giá (number), Tham chiếu, Giai đoạn, Ngày giao dịch (datetime picker), Ghi chú
+* **User**: Username, Display Name, Password, Role, Status
+
+---
+
+## Kanban board
+
+Giao dịch được quản lý dạng Kanban 4 cột:
+
+```
+Backlog  →  In Progress  →  Review  →  Done
+```
+
+* Kéo thả ticket vào **bất kỳ đâu trong cột** (không cần kéo chính xác vào item)
+* Khi chuyển sang **Done** → hiệu ứng confetti chỉ cho ticket vừa di chuyển
+* Hỗ trợ edit / delete trực tiếp trên ticket
+
+---
+
+## Đa ngôn ngữ
+
+File i18n nằm trong `wwwroot/locales/`:
+
+* `vi.json` — Tiếng Việt (mặc định)
+* `en.json` — English
+
+Chuyển ngôn ngữ bằng dropdown trên topbar.
+
+---
+
+## Reset mật khẩu bằng link
+
+1. Admin vào tab **Tài khoản** → bấm **Đặt lại mật khẩu**
+2. Hệ thống tạo link `/?token=...` có hiệu lực **5 phút**
+3. User mở link → nhập mật khẩu mới → xác nhận
+
+---
+
+## Cấu hình Database
+
+Mặc định local sử dụng `(localdb)\MSSQLLocalDB`. Docker sử dụng SQL Server container.
+
+Chỉnh connection string trong `appsettings.json` hoặc biến môi trường `ConnectionStrings__DefaultConnection`.
+
+> ⚠️ **Bảo mật:** Thay đổi `MSSQL_SA_PASSWORD` và `Jwt:Secret` trước khi dùng trong production.
+
+---
+
+## Lỗi thường gặp
+
+| Lỗi | Nguyên nhân | Cách sửa |
+| ---- | ----------- | -------- |
+| `MSB1009: Project file does not exist` | Sai path project | Dùng `--project .\OdooDotnet.Inventory\OdooDotnet.Inventory.csproj` |
+| `no configuration file provided` | Không tìm thấy docker-compose.yml | Dùng `-f .\OdooDotnet.Inventory\docker-compose.yml` hoặc `cd` vào thư mục |
+
+---
+
+## Mapping với Odoo
 
 | Odoo Model        | Inventory API      |
 | ----------------- | ------------------ |
@@ -321,14 +302,8 @@ appsettings.json
 | `product.product` | `Product`          |
 | `stock.warehouse` | `Warehouse`        |
 
-Có thể thêm service **JSON-RPC integration với Odoo** trong layer:
-
-```
-Infrastructure/Services
-```
-
 ---
 
-# License
+## License
 
 MIT License

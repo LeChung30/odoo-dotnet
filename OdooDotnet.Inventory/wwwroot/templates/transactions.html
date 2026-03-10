@@ -1,0 +1,16 @@
+<section class="tab-panel" data-tab="transactions">
+  <article class="card shadow-sm">
+    <div class="module-header">
+      <button id="addTxBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Them</span></button>
+      <h3><i class="bi bi-kanban-fill me-2"></i><span data-i18n="tab.transactions">Hoa don nhap/xuat</span></h3>
+    </div>
+    <p class="module-note"><i class="bi bi-lightbulb me-1"></i>Hoa don o stage Done moi tac dong vao ton kho de tranh sai lech du lieu.</p>
+  </article>
+
+  <section class="kanban" id="kanbanBoard">
+    <article class="kanban-col" data-stage="1"><h4 data-i18n="stage.backlog">Backlog</h4><div id="stage-1" class="kanban-drop"></div></article>
+    <article class="kanban-col" data-stage="2"><h4 data-i18n="stage.inProgress">In Progress</h4><div id="stage-2" class="kanban-drop"></div></article>
+    <article class="kanban-col" data-stage="3"><h4 data-i18n="stage.review">Review</h4><div id="stage-3" class="kanban-drop"></div></article>
+    <article class="kanban-col" data-stage="4"><h4 data-i18n="stage.done">Done</h4><div id="stage-4" class="kanban-drop"></div></article>
+  </section>
+</section>

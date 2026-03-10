@@ -1,0 +1,140 @@
+/* ── Sidebar & tabs ── */
+
+.workspace-bar {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1rem 0.75rem;
+}
+
+.sidebar-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+}
+
+.sidebar-head .btn {
+  color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.1);
+  padding: 0.25rem 0.4rem;
+  font-size: 0.75rem;
+}
+
+.sidebar-head .btn:hover {
+  color: rgba(255,255,255,0.7);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0.5rem 1rem;
+}
+
+.tabs .nav-link {
+  border-radius: var(--radius-sm);
+  border: none;
+  color: var(--sidebar-text);
+  background: transparent;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tabs .nav-link:hover {
+  background: rgba(255,255,255,0.06);
+  color: #f3f4f6;
+}
+
+.tabs .nav-link.active {
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
+  border: none;
+}
+
+.tabs .nav-link .bi {
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+/* Sidebar brand area */
+.workspace-sidebar .sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1rem 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.workspace-sidebar .sidebar-brand i {
+  color: var(--sidebar-active-text);
+  font-size: 1.2rem;
+}
+
+.workspace-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.workspace-row + .workspace-row {
+  margin-top: 0.55rem;
+}
+
+.workspace-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.workspace-bar .tabs {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.workspace-bar .tabs .nav-link {
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Sidebar bottom area */
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sidebar-text);
+  font-size: 0.82rem;
+}

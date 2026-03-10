@@ -1,6 +1,5 @@
 <section class="card tab-panel shadow-sm" data-tab="products">
   <div class="module-header">
-    <button id="addProductBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Thêm</span></button>
     <h3><i class="bi bi-box2 me-2"></i><span data-i18n="tab.products">Sản phẩm</span></h3>
     <div class="module-tools">
       <div class="view-switch" data-entity="product">
@@ -8,15 +7,6 @@
         <button class="btn btn-sm btn-outline-secondary" data-view-type="card" aria-label="Card view" title="Card view"><i class="bi bi-grid-3x3-gap-fill"></i></button>
       </div>
     </div>
-  </div>
-  <div id="productEditor" class="inline-editor hidden">
-    <form id="productForm" class="form-grid">
-      <input id="productId" type="hidden" />
-      <input id="productSku" class="form-control" placeholder="SKU" required />
-      <input id="productName" class="form-control" placeholder="Tên" required />
-      <input id="productUnit" class="form-control" placeholder="Đơn vị" value="pcs" required />
-      <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
-    </form>
   </div>
   <div id="productListView">
     <table class="table table-sm table-hover align-middle">

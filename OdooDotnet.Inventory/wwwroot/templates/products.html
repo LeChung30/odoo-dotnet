@@ -1,0 +1,20 @@
+<section class="card tab-panel shadow-sm" data-tab="products">
+  <div class="module-header">
+    <button id="addProductBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Them</span></button>
+    <h3><i class="bi bi-box2 me-2"></i><span data-i18n="tab.products">San pham</span></h3>
+    <div class="module-tools">
+      <div class="view-switch" data-entity="product">
+        <button class="btn btn-sm btn-outline-secondary" data-view-type="list" aria-label="List view" title="List view"><i class="bi bi-list-ul"></i></button>
+        <button class="btn btn-sm btn-outline-secondary" data-view-type="card" aria-label="Card view" title="Card view"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+      </div>
+    </div>
+  </div>
+  <p class="module-note"><i class="bi bi-lightbulb me-1"></i>Dung SKU duy nhat cho tung san pham de theo doi ton kho chinh xac.</p>
+  <div id="productListView">
+    <table class="table table-sm table-hover align-middle">
+      <thead><tr><th>ID</th><th>SKU</th><th data-i18n="field.name">Ten</th><th data-i18n="field.unit">Don vi</th><th></th></tr></thead>
+      <tbody id="productsTable"></tbody>
+    </table>
+  </div>
+  <div id="productCardView" class="entity-cards hidden"></div>
+</section>

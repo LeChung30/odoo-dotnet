@@ -1,0 +1,23 @@
+<section id="workspaceBar" class="card shadow-sm mb-3">
+  <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div class="d-flex gap-2 flex-wrap" id="quickFilters">
+      <button type="button" class="btn btn-sm btn-outline-secondary active" data-quick-filter="all">All</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="imports">Imports</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="exports">Exports</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-quick-filter="today">Today</button>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <input id="globalSearchInput" class="form-control form-control-sm" style="min-width:220px" placeholder="Search data..." />
+      <button id="quickCreateBtn" type="button" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Create</button>
+      <button id="quickRefreshBtn" type="button" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+    </div>
+  </div>
+  <div class="row g-2 mt-2">
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Products</span><strong id="kpiProducts">0</strong></div></div>
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Warehouses</span><strong id="kpiWarehouses">0</strong></div></div>
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Users</span><strong id="kpiUsers">-</strong></div></div>
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Total Stock</span><strong id="kpiStock">0</strong></div></div>
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Tx Today</span><strong id="kpiTxToday">0</strong></div></div>
+    <div class="col-6 col-md-2"><div class="mini-kpi"><span>Value Today</span><strong id="kpiValueToday">0</strong></div></div>
+  </div>
+</section>

@@ -1,0 +1,147 @@
+/* ── Cards & tab panels ── */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.module-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.module-header h3 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.module-header h3 .bi {
+  color: var(--muted);
+}
+
+.module-header .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.module-header .btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.module-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.module-note-global {
+  margin-bottom: 0.65rem;
+}
+
+.module-note {
+  margin: -0.2rem 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+}
+
+#appShell .tab-panel {
+  margin-top: 1rem;
+}
+
+#appShell .tab-panel:first-of-type {
+  margin-top: 0;
+}
+
+.view-switch {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.view-switch .btn {
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.view-switch .active {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.inline-editor {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-light);
+}
+
+.entity-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.entity-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: #fff;
+  transition: box-shadow 0.15s ease;
+}
+
+.entity-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.entity-card .title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.entity-card .meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.tab-panel.tab-enter {
+  animation: panelSlideFade 0.2s ease;
+}
+
+@keyframes panelSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

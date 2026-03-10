@@ -1,26 +1,50 @@
 <section class="dashboard-grid">
   <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.products">Sản phẩm</span>
+    <div class="metric-header">
+      <span class="metric-icon"><i class="bi bi-box2"></i></span>
+      <span class="metric-title" data-i18n="kpi.products">Sản phẩm</span>
+    </div>
     <strong id="kpiProducts">0</strong>
   </article>
   <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.warehouses">Kho</span>
+    <div class="metric-header">
+      <span class="metric-icon"><i class="bi bi-buildings"></i></span>
+      <span class="metric-title" data-i18n="kpi.warehouses">Kho</span>
+    </div>
     <strong id="kpiWarehouses">0</strong>
   </article>
   <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.users">Tài khoản</span>
-    <strong id="kpiUsers">0</strong>
-  </article>
-  <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.stockQty">Tổng tồn</span>
+    <div class="metric-header">
+      <span class="metric-icon"><i class="bi bi-stack"></i></span>
+      <span class="metric-title" data-i18n="kpi.stockQty">Tổng tồn</span>
+    </div>
     <strong id="kpiStock">0</strong>
   </article>
-  <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.txToday">Giao dịch hôm nay</span>
-    <strong id="kpiTxToday">0</strong>
+  <article class="metric-card kpi-import">
+    <div class="metric-header">
+      <span class="metric-icon import"><i class="bi bi-box-arrow-in-down"></i></span>
+      <span class="metric-title" data-i18n="kpi.importsToday">Nhập hôm nay</span>
+    </div>
+    <div class="metric-value-row">
+      <strong id="kpiImportsToday">0</strong>
+      <span class="metric-badge import" id="kpiImportsQty" title="Tổng SL nhập">0</span>
+    </div>
+  </article>
+  <article class="metric-card kpi-export">
+    <div class="metric-header">
+      <span class="metric-icon export"><i class="bi bi-box-arrow-up"></i></span>
+      <span class="metric-title" data-i18n="kpi.exportsToday">Xuất hôm nay</span>
+    </div>
+    <div class="metric-value-row">
+      <strong id="kpiExportsToday">0</strong>
+      <span class="metric-badge export" id="kpiExportsQty" title="Tổng SL xuất">0</span>
+    </div>
   </article>
   <article class="metric-card">
-    <span class="metric-title" data-i18n="kpi.valueToday">Giá trị hôm nay</span>
+    <div class="metric-header">
+      <span class="metric-icon"><i class="bi bi-cash-stack"></i></span>
+      <span class="metric-title" data-i18n="kpi.valueToday">Giá trị hôm nay</span>
+    </div>
     <strong id="kpiValueToday">0</strong>
   </article>
 </section>

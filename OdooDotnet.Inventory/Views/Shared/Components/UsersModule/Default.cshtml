@@ -1,6 +1,5 @@
 <section class="card admin-only tab-panel shadow-sm" data-tab="users">
   <div class="module-header">
-    <button id="addUserBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Thêm</span></button>
     <h3><i class="bi bi-people-fill me-2"></i><span data-i18n="tab.users">Tài khoản</span></h3>
     <div class="module-tools">
       <div class="view-switch" data-entity="user">
@@ -8,23 +7,6 @@
         <button class="btn btn-sm btn-outline-secondary" data-view-type="card" aria-label="Card view" title="Card view"><i class="bi bi-grid-3x3-gap-fill"></i></button>
       </div>
     </div>
-  </div>
-  <div id="userEditor" class="inline-editor hidden">
-    <form id="userForm" class="form-grid">
-      <input id="userId" type="hidden" />
-      <input id="userUsername" class="form-control" placeholder="Username" required />
-      <input id="userDisplayName" class="form-control" placeholder="Display Name" required />
-      <input id="userPassword" class="form-control" type="password" placeholder="Password" />
-      <select id="userRole" class="form-select">
-        <option value="Admin" data-i18n="role.admin">Quản trị</option>
-        <option value="User" data-i18n="role.user">Thường</option>
-      </select>
-      <select id="userActive" class="form-select">
-        <option value="true" data-i18n="status.active">Hoạt động</option>
-        <option value="false" data-i18n="status.inactive">Tạm khóa</option>
-      </select>
-      <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
-    </form>
   </div>
   <p id="resetLinkInfo" class="message"></p>
   <div id="userListView">

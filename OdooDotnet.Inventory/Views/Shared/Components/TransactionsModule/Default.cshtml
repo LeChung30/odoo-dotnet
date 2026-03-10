@@ -1,30 +1,7 @@
 <section class="tab-panel" data-tab="transactions">
   <article class="card shadow-sm">
     <div class="module-header">
-      <button id="addTxBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Thêm</span></button>
       <h3><i class="bi bi-kanban-fill me-2"></i><span data-i18n="tab.transactions">Hóa đơn nhập/xuất</span></h3>
-    </div>
-    <div id="transactionEditor" class="inline-editor hidden">
-      <form id="transactionForm" class="form-grid wide-5">
-        <input id="transactionId" type="hidden" />
-        <select id="transactionProduct" class="form-select" required></select>
-        <select id="transactionWarehouse" class="form-select" required></select>
-        <select id="transactionType" class="form-select" required>
-          <option value="1" data-i18n="tx.import">Nhập</option>
-          <option value="2" data-i18n="tx.export">Xuất</option>
-        </select>
-        <input id="transactionQty" class="form-control" type="number" step="0.01" min="0.01" placeholder="Số lượng" required />
-        <input id="transactionPrice" class="form-control" type="number" step="0.01" min="0" placeholder="Đơn giá" />
-        <input id="transactionRef" class="form-control" placeholder="Tham chiếu" />
-        <input id="transactionNote" class="form-control" placeholder="Ghi chú" />
-        <select id="transactionStage" class="form-select">
-          <option value="1" data-i18n="stage.backlog">Backlog</option>
-          <option value="2" data-i18n="stage.inProgress">In Progress</option>
-          <option value="3" data-i18n="stage.review">Review</option>
-          <option value="4" data-i18n="stage.done">Done</option>
-        </select>
-        <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
-      </form>
     </div>
   </article>
 

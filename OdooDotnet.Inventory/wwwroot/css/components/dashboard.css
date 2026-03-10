@@ -1,0 +1,119 @@
+/* ── Dashboard grid & metric cards ── */
+
+.dashboard-grid {
+  margin: 0 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.metric-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.metric-card:nth-child(1) .metric-icon {
+  background: #eef2ff;
+  color: #6366f1;
+}
+.metric-card:nth-child(2) .metric-icon {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+.metric-card:nth-child(3) .metric-icon {
+  background: #fefce8;
+  color: #ca8a04;
+}
+
+.metric-icon.import {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.metric-icon.export {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.metric-card:nth-child(6) .metric-icon {
+  background: #fdf2f8;
+  color: #db2777;
+}
+
+.metric-title {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.metric-card strong {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1;
+  font-family: "Manrope", sans-serif;
+}
+
+.metric-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.metric-badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.metric-badge.import {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.metric-badge.export {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.metric-card.kpi-import {
+  border-left: 3px solid #10b981;
+}
+
+.metric-card.kpi-export {
+  border-left: 3px solid #f59e0b;
+}

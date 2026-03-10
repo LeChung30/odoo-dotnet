@@ -1,0 +1,188 @@
+/* ── Topbar ── */
+
+.odoo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.odoo-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.app-brand i {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.app-subtitle {
+  display: none;
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.top-tools #apiBaseInfo {
+  display: none;
+}
+
+/* ── Language switcher (Bootstrap dropdown) ── */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lang-toggle:hover {
+  border-color: #d1d5db;
+  background: #f3f4f6;
+}
+
+.lang-toggle .bi-globe2 {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lang-chevron {
+  font-size: 0.6rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.lang-switcher.show .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-dropdown-menu {
+  min-width: 150px;
+  padding: 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.lang-dropdown-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.12s ease;
+}
+
+.lang-dropdown-menu .dropdown-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.lang-dropdown-menu .dropdown-item.active {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.lang-check {
+  font-size: 0.9rem;
+  opacity: 0;
+}
+
+.lang-dropdown-menu .dropdown-item.active .lang-check {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* ── Topbar login button ── */
+.topbar-login-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.topbar-login-btn:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.topbar-login-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Topbar logout button ── */
+.topbar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.topbar-logout-btn:hover {
+  color: #ef4444;
+  border-color: #fca5a5;
+  background: #fef2f2;
+}

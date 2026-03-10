@@ -1,6 +1,5 @@
 <section class="card tab-panel shadow-sm" data-tab="warehouses">
   <div class="module-header">
-    <button id="addWarehouseBtn" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i><span data-i18n="actions.create">Thêm</span></button>
     <h3><i class="bi bi-buildings me-2"></i><span data-i18n="tab.warehouses">Kho</span></h3>
     <div class="module-tools">
       <div class="view-switch" data-entity="warehouse">
@@ -9,17 +8,9 @@
       </div>
     </div>
   </div>
-  <div id="warehouseEditor" class="inline-editor hidden">
-    <form id="warehouseForm" class="form-grid">
-      <input id="warehouseId" type="hidden" />
-      <input id="warehouseCode" class="form-control" placeholder="Mã" required />
-      <input id="warehouseName" class="form-control" placeholder="Tên" required />
-      <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
-    </form>
-  </div>
   <div id="warehouseListView">
     <table class="table table-sm table-hover align-middle">
-      <thead><tr><th>ID</th><th data-i18n="field.code">Mã</th><th data-i18n="field.name">Tên</th><th></th></tr></thead>
+      <thead><tr><th>ID</th><th data-i18n="field.code">Mã</th><th data-i18n="field.name">Tên</th><th data-i18n="field.address">Địa chỉ</th><th></th></tr></thead>
       <tbody id="warehousesTable"></tbody>
     </table>
   </div>

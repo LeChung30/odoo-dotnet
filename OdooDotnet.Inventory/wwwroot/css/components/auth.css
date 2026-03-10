@@ -1,0 +1,59 @@
+/* ── Auth modals ── */
+
+.auth-modal .modal-content {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.auth-modal .modal-header {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+}
+
+.auth-modal .modal-body {
+  padding: 1.25rem;
+}
+
+.auth-modal .modal-header .btn-close {
+  opacity: 0.5;
+}
+
+.auth-modal .form-control,
+.auth-modal .form-select {
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.auth-modal .btn-primary {
+  width: 100%;
+  padding: 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.auth-modal .btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.login-card {
+  max-width: 400px;
+  margin: 2rem auto 0;
+}
+
+.login-art-wrap {
+  margin-bottom: 0.8rem;
+}
+
+.login-art {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}

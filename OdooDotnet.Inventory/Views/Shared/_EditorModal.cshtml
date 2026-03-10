@@ -1,0 +1,171 @@
+<div id="editorModal" class="modal fade" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="editorModalLabel" class="modal-title">Editor</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <!-- ── Product Editor ── -->
+        <div id="productEditor" class="inline-editor hidden">
+          <form id="productForm" class="form-vertical">
+            <input id="productId" type="hidden" />
+            <div class="form-field">
+              <label for="productSku" data-i18n="field.sku">SKU</label>
+              <input id="productSku" class="form-control" type="text" maxlength="50" required />
+            </div>
+            <div class="form-field">
+              <label for="productName" data-i18n="field.name">Tên</label>
+              <input id="productName" class="form-control" type="text" maxlength="250" required />
+            </div>
+            <div class="form-field">
+              <label for="productUnit" data-i18n="field.unit">Đơn vị</label>
+              <input id="productUnit" class="form-control" type="text" maxlength="20" value="pcs" required />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ── Warehouse Editor ── -->
+        <div id="warehouseEditor" class="inline-editor hidden">
+          <form id="warehouseForm" class="form-vertical">
+            <input id="warehouseId" type="hidden" />
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="warehouseCode" data-i18n="field.code">Mã</label>
+                <input id="warehouseCode" class="form-control" type="text" maxlength="30" required />
+              </div>
+              <div class="form-field">
+                <label for="warehouseName" data-i18n="field.name">Tên</label>
+                <input id="warehouseName" class="form-control" type="text" maxlength="250" required />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="warehouseCity" data-i18n="field.city">Thành phố</label>
+                <select id="warehouseCity" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="warehouseDistrict" data-i18n="field.district">Quận / Xã</label>
+                <select id="warehouseDistrict" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="warehouseAddress" data-i18n="field.address">Địa chỉ cụ thể</label>
+                <input id="warehouseAddress" class="form-control" type="text" maxlength="500" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ── Transaction Editor ── -->
+        <div id="transactionEditor" class="inline-editor hidden">
+          <form id="transactionForm" class="form-vertical">
+            <input id="transactionId" type="hidden" />
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="transactionProduct" data-i18n="field.product">Sản phẩm</label>
+                <select id="transactionProduct" class="form-select" required></select>
+              </div>
+              <div class="form-field">
+                <label for="transactionWarehouse" data-i18n="field.warehouse">Kho</label>
+                <select id="transactionWarehouse" class="form-select" required></select>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="transactionType" data-i18n="field.type">Loại</label>
+                <select id="transactionType" class="form-select" required>
+                  <option value="1" data-i18n="tx.import">Nhập</option>
+                  <option value="2" data-i18n="tx.export">Xuất</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="transactionQty" data-i18n="field.qty">Số lượng</label>
+                <input id="transactionQty" class="form-control" type="number" step="0.01" min="0.01" inputmode="decimal" required />
+              </div>
+              <div class="form-field">
+                <label for="transactionPrice" data-i18n="field.price">Đơn giá</label>
+                <input id="transactionPrice" class="form-control" type="number" step="0.01" min="0" inputmode="decimal" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="transactionRef" data-i18n="field.ref">Tham chiếu</label>
+                <input id="transactionRef" class="form-control" type="text" maxlength="100" />
+              </div>
+              <div class="form-field">
+                <label for="transactionStage" data-i18n="field.stage">Giai đoạn</label>
+                <select id="transactionStage" class="form-select">
+                  <option value="1" data-i18n="stage.backlog">Backlog</option>
+                  <option value="2" data-i18n="stage.inProgress">In Progress</option>
+                  <option value="3" data-i18n="stage.review">Review</option>
+                  <option value="4" data-i18n="stage.done">Done</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="transactionDate" data-i18n="field.date">Ngày giao dịch</label>
+                <input id="transactionDate" class="form-control" type="datetime-local" />
+              </div>
+              <div class="form-field">
+                <label for="transactionNote" data-i18n="field.note">Ghi chú</label>
+                <input id="transactionNote" class="form-control" type="text" maxlength="500" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ── User Editor ── -->
+        <div id="userEditor" class="inline-editor hidden">
+          <form id="userForm" class="form-vertical">
+            <input id="userId" type="hidden" />
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="userUsername" data-i18n="auth.username">Username</label>
+                <input id="userUsername" class="form-control" type="text" maxlength="50" required />
+              </div>
+              <div class="form-field">
+                <label for="userDisplayName" data-i18n="field.name">Display Name</label>
+                <input id="userDisplayName" class="form-control" type="text" maxlength="120" required />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="userPassword" data-i18n="field.password">Password</label>
+                <input id="userPassword" class="form-control" type="password" />
+              </div>
+              <div class="form-field">
+                <label for="userRole" data-i18n="field.role">Role</label>
+                <select id="userRole" class="form-select">
+                  <option value="Admin" data-i18n="role.admin">Quản trị</option>
+                  <option value="User" data-i18n="role.user">Thường</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="userActive" data-i18n="field.status">Status</label>
+                <select id="userActive" class="form-select">
+                  <option value="true" data-i18n="status.active">Hoạt động</option>
+                  <option value="false" data-i18n="status.inactive">Tạm khóa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit"><i class="bi bi-floppy-fill me-1"></i><span data-i18n="actions.save">Lưu</span></button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

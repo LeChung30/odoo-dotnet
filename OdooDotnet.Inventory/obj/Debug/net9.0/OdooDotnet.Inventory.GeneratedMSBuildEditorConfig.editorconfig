@@ -64,8 +64,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BdXRoQ2FyZHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/porject/odoo-dotnet/OdooDotnet.Inventory/Views/Shared/_ContentToolbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Db250ZW50VG9vbGJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/porject/odoo-dotnet/OdooDotnet.Inventory/Views/Shared/_DashboardKpis.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EYXNoYm9hcmRLcGlzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/porject/odoo-dotnet/OdooDotnet.Inventory/Views/Shared/_EditorModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9FZGl0b3JNb2RhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/porject/odoo-dotnet/OdooDotnet.Inventory/Views/Shared/_GuestLanding.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9HdWVzdExhbmRpbmcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/porject/odoo-dotnet/OdooDotnet.Inventory/Views/Shared/_Layout.cshtml]

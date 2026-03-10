@@ -1,0 +1,61 @@
+<header class="appbar">
+  <div class="appbar-left">
+    <button id="drawerToggle" class="btn btn-outline-secondary btn-sm" type="button" title="Toggle menu">
+      <i class="bi bi-list"></i>
+    </button>
+    <div class="dropdown">
+      <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown" type="button">
+        <i class="bi bi-grid-3x3-gap-fill me-1"></i>
+        App Menu
+      </button>
+      <ul class="dropdown-menu shadow-sm">
+        <li><span class="dropdown-item-text text-muted small">Inventory Apps</span></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-box2 me-2"></i>Kho van</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-receipt me-2"></i>Hoa don</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-people me-2"></i>Nguoi dung</a></li>
+      </ul>
+    </div>
+    <div>
+      <h1 class="app-title"><i class="bi bi-box-seam-fill me-2"></i><span data-i18n="app.title">OdooDotnet Quan Ly Kho</span></h1>
+      <p class="app-subtitle" data-i18n="app.subtitle">Bang dieu khien nhap xuat, tai khoan va so cai</p>
+    </div>
+  </div>
+  <div class="appbar-right">
+    <small id="apiBaseInfo" class="text-muted small"></small>
+    <select id="langSelect" class="form-select form-select-sm">
+      <option value="vi">VI</option>
+      <option value="en">EN</option>
+    </select>
+    <div class="dropdown">
+      <button class="btn btn-light btn-sm position-relative" type="button" data-bs-toggle="dropdown" title="Notifications">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><span class="dropdown-item-text">Thong bao he thong</span></li>
+        <li><span class="dropdown-item-text text-muted small">Khong co canh bao moi.</span></li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-light btn-sm" type="button" data-bs-toggle="dropdown" title="Guides">
+        <i class="bi bi-question-circle"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><span class="dropdown-item-text">Huong dan nhanh</span></li>
+        <li><span class="dropdown-item-text text-muted small">Chon module ben trai, bam Them de tao du lieu.</span></li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-light btn-sm dropdown-toggle account-btn" type="button" data-bs-toggle="dropdown">
+        <span class="avatar-dot"></span>
+        <span id="accountName">Guest</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><span class="dropdown-item-text text-muted small">Tai khoan</span></li>
+        <li><span class="dropdown-item-text" id="accountInfo">Guest</span></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><button id="logoutBtn" class="dropdown-item hidden" type="button"><i class="bi bi-box-arrow-right me-1"></i><span data-i18n="auth.logout">Dang xuat</span></button></li>
+      </ul>
+    </div>
+  </div>
+</header>

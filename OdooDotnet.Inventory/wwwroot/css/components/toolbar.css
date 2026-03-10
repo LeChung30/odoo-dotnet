@@ -1,0 +1,100 @@
+/* ── Toolbar, search, quick filters ── */
+
+.content-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.toolbar-actions .btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+
+.toolbar-actions .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toolbar-actions .btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.global-search .bi-search {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.global-search .form-control {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  font-size: 0.875rem;
+  background: var(--bg);
+  transition: all 0.15s ease;
+}
+
+.global-search .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background: #fff;
+}
+
+.quick-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.quick-filters .btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border-color: var(--line);
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+
+.quick-filters .btn:hover {
+  color: var(--text);
+  border-color: #d1d5db;
+  background: #f3f4f6;
+}
+
+.quick-filters .btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
